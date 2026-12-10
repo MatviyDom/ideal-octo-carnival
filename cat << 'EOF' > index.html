@@ -1,0 +1,67 @@
+cat << 'EOF' > index.html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой тестовый сайт</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        h1 { margin-top: 0; color: #38bdf8; }
+        p { color: #cbd5e1; line-height: 1.5; }
+        button {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        button:hover { background: #7dd3fc; }
+        #status {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Привет с GitHub Pages!</h1>
+        <p>Этот сайт работает напрямую из репозитория GitHub без сервера и бэкенда.</p>
+        <button onclick="sayHello()">Нажми для проверки</button>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        let clicks = 0;
+        function sayHello() {
+            clicks++;
+            document.getElementById('status').textContent =
+                `JavaScript работает! Нажатий: ${clicks}`;
+        }
+    </script>
+</body>
+</html>
+EOF
